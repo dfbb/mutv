@@ -1,5 +1,7 @@
 # 音乐视频生成器
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
 从 **音频 + 歌词** 一键生成带频谱可视化、卡拉OK字幕和动态背景的音乐视频，基于 [Remotion](https://remotion.dev) 渲染，纯 Node 运行，**编码一次成型**输出标准 H.264。
 
 ```bash
