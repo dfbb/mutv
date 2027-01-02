@@ -1,14 +1,22 @@
 /**
  * langDetect.mjs — 从歌词文本检测语言，用于 --font 选择字库目录。
  *
- * 返回 'en' | 'zh_CN' | 'zh_TW' | 'kr' | 'ja'。纯 Unicode 启发式，无外部依赖。
- * 顺序：先假名(日)→ 谚文(韩)→ CJK 汉字(中，再分简/繁)→ 其余拉丁/欧洲语言(en)。
+ * 返回 'en' | 'zh_CN' | 'zh_TW' | 'kr' | 'ja' | 'ar'。纯 Unicode 启发式，无外部依赖。
+ * 顺序：先假名(日)→ 谚文(韩)→ CJK 汉字(中，再分简/繁)→ 阿拉伯文(ar)→ 其余拉丁/欧洲语言(en)。
  * 已知局限：纯汉字、无假名的日文会被判为中文。
  */
 
 const KANA = /[぀-ヿ]/; // 平假名 + 片假名
 const HANGUL = /[가-힯ᄀ-ᇿ㄰-㆏]/;
 const CJK = /[㐀-䶿一-鿿]/;
+export const CJK_SCRIPT_RE = /[\u1100-\u11ff\u3040-\u30ff\u3130-\u318f\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]/;
+export const ARABIC_SCRIPT_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+
+const graphemeSegmenter = new Intl.Segmenter(undefined, {granularity: 'grapheme'});
+
+export function splitGraphemes(text) {
+  return [...graphemeSegmenter.segment(String(text || ''))].map((s) => s.segment);
+}
 
 // 简体专属字（在繁体中写法不同）。出现得多 → 简体。
 const SIMP = new Set(
@@ -33,5 +41,6 @@ export function detectLang(text) {
     }
     return trad > simp ? 'zh_TW' : 'zh_CN';
   }
+  if (ARABIC_SCRIPT_RE.test(s)) return 'ar';
   return 'en';
 }

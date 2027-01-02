@@ -4,7 +4,6 @@
     "module": "ES2022",
     "moduleResolution": "Bundler",
     "lib": ["DOM", "ES2022"],
-    "jsx": "react-jsx",
     "skipLibCheck": true,
     "allowJs": true,
     "strict": true,
@@ -13,7 +12,8 @@
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
+    "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": ["types.ts", "preset/**/*"]
+  "include": ["engine/**/*", "catalog.mjs", "vite.config.ts"]
 }

@@ -36,3 +36,16 @@ test('空 / 无歌词 → en', () => {
 test('假名优先于汉字(纯汉字日文回退中文是已知局限，但有假名必判 ja)', () => {
   assert.equal(detectLang('日本語の歌詞です'), 'ja'); // の/です 是假名
 });
+
+test('阿拉伯文 → ar，且位于回退 en 之前', () => {
+  assert.equal(detectLang('مرحبا بالعالم هذه أغنية جميلة'), 'ar');
+  assert.equal(detectLang('السَّلَامُ عَلَيْكُمْ'), 'ar');
+  assert.equal(detectLang('Hello مرحبا 123'), 'ar');
+});
+
+test('ja / kr / zh 优先级高于 ar', () => {
+  assert.equal(detectLang('こんにちは مرحبا'), 'ja');
+  assert.equal(detectLang('안녕하세요 مرحبا'), 'kr');
+  assert.equal(detectLang('你好世界 مرحبا'), 'zh_CN');
+  assert.equal(detectLang('這是一個測試 مرحبا'), 'zh_TW');
+});

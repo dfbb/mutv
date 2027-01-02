@@ -1,33 +1,27 @@
 {
-  "name": "acestep-video",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "mutv",
+  "version": "2.0.0",
+  "description": "Deterministic Three.js music video generation studio",
+  "type": "module",
   "scripts": {
-    "start": "remotion studio preset/fx-orig/index.ts",
-    "build": "remotion render preset/fx-orig/index.ts MusicVideo out/video.mp4",
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
     "render": "node cli.mjs",
-    "test": "node --test",
-    "upgrade": "remotion upgrade"
+    "test": "node --test --test-concurrency=1"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
-    "@remotion/cli": "^4.0.417",
-    "@remotion/media-utils": "^4.0.417",
     "better-sqlite3": "^12.10.0",
     "pexels": "^1.4.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "remotion": "^4.0.417"
+    "playwright-core": "^1.50.0",
+    "three": "^0.174.0"
   },
   "devDependencies": {
-    "@types/react": "^19.2.13",
-    "postcss": "^8.5.15",
-    "postcss-selector-parser": "^7.1.4",
-    "postcss-value-parser": "^4.2.0",
-    "typescript": "^5.9.3"
+    "@types/three": "^0.174.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.2.0"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true
   }
 }
